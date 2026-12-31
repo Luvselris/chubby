@@ -14,15 +14,16 @@
 
   <style>
     :root {
-      --bg-mint: #d9ead3;
-      --bg-cream: #fbf3c4;
-      --bg-pink: #f3cbd8;
+      --bg-white: #ffffff;
+      --bg-mint: #e6f4e6;
+      --bg-cream: #fdf7dc;
+      --bg-pink: #fae1ea;
       --choco-dark: #5c4333;
       --choco-muted: #8a6d5b;
-      --card-bg: rgba(255, 253, 249, 0.95);
-      --border-soft: #e6d8cf;
-      --border-dashed: #c9b5a8;
-      --shadow-soft: 0 10px 26px rgba(92, 67, 51, 0.08);
+      --card-bg: #ffffff;
+      --border-soft: #ece4e7;
+      --border-dashed: #d6c8ce;
+      --shadow-soft: 0 8px 22px rgba(92, 67, 51, 0.06);
     }
 
     *, *::before, *::after {
@@ -37,10 +38,10 @@
       min-height: 100vh;
       color: var(--choco-dark);
       background:
-        radial-gradient(circle at 14% 18%, var(--bg-mint) 0%, transparent 48%),
-        radial-gradient(circle at 56% 12%, var(--bg-cream) 0%, transparent 50%),
-        radial-gradient(circle at 88% 72%, var(--bg-pink) 0%, transparent 52%),
-        linear-gradient(160deg, #fcfaf5 0%, #f5efe6 100%);
+        radial-gradient(circle at 0% 18%, var(--bg-mint) 0%, transparent 42%),
+        radial-gradient(circle at 50% 0%, var(--bg-cream) 0%, transparent 45%),
+        radial-gradient(circle at 100% 72%, var(--bg-pink) 0%, transparent 44%),
+        linear-gradient(180deg, #ffffff 0%, #fcfafd 55%, #f9f6f8 100%);
       overflow-x: hidden;
       position: relative;
     }
@@ -59,15 +60,15 @@
       top: -40px;
       opacity: 0;
       animation: snowFall linear infinite;
-      filter: drop-shadow(0 2px 6px rgba(92, 67, 51, 0.08));
+      filter: drop-shadow(0 2px 5px rgba(92, 67, 51, 0.08));
       will-change: transform, opacity;
     }
 
     @keyframes snowFall {
       0% { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.85; }
-      85% { opacity: 0.8; }
-      100% { transform: translate3d(28px, 110vh, 0) rotate(220deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.85; }
+      100% { transform: translate3d(26px, 110vh, 0) rotate(220deg); opacity: 0; }
     }
 
     .container {
@@ -82,7 +83,7 @@
     .top-nav {
       background: var(--card-bg);
       border: 1.5px solid var(--border-soft);
-      border-radius: 26px;
+      border-radius: 999px;
       padding: 6px 8px;
       display: flex;
       align-items: center;
@@ -101,13 +102,13 @@
       font-size: 13.5px;
       font-weight: 600;
       color: var(--choco-muted);
-      border-radius: 20px;
+      border-radius: 999px;
       cursor: pointer;
       transition: all 0.2s;
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, var(--bg-cream), var(--bg-pink));
+      background: linear-gradient(135deg, var(--bg-pink), var(--bg-cream));
       color: var(--choco-dark);
       font-weight: 700;
       border: 1px solid var(--border-soft);
@@ -115,7 +116,7 @@
 
     .music-btn {
       height: 36px;
-      padding: 0 12px;
+      padding: 0 13px;
       border-radius: 999px;
       background: var(--bg-mint);
       border: 1.5px solid var(--border-soft);
@@ -137,7 +138,7 @@
       border-radius: 24px;
       overflow: hidden;
       border: 1.5px solid var(--border-soft);
-      background: var(--bg-cream);
+      background: var(--bg-white);
       box-shadow: var(--shadow-soft);
       margin-bottom: 22px;
     }
@@ -161,7 +162,7 @@
       border-radius: 50%;
       overflow: hidden;
       border: 3.5px solid #ffffff;
-      box-shadow: 0 0 0 2.5px var(--bg-pink), 0 6px 18px rgba(92, 67, 51, 0.14);
+      box-shadow: 0 0 0 2px var(--bg-pink), 0 6px 18px rgba(92, 67, 51, 0.12);
       background: #ffffff;
     }
 
@@ -222,8 +223,8 @@
       height: 68px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, var(--bg-mint), var(--bg-cream), var(--bg-pink));
-      box-shadow: 0 4px 12px rgba(92, 67, 51, 0.1);
+      background: linear-gradient(135deg, #ffffff, var(--bg-pink), var(--bg-mint));
+      box-shadow: 0 4px 12px rgba(92, 67, 51, 0.08);
     }
 
     .hl-ring img {
@@ -277,15 +278,15 @@
 
     .pill-btn {
       width: 100%;
-      background: var(--choco-dark);
-      color: #fffdf9;
+      background: linear-gradient(135deg, #6d5242, var(--choco-dark));
+      color: #ffffff;
       border: none;
       border-radius: 20px;
       padding: 12px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 5px 14px rgba(92, 67, 51, 0.2);
+      box-shadow: 0 5px 14px rgba(92, 67, 51, 0.16);
     }
 
     .review-bubble {
@@ -324,12 +325,12 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--bg-mint), var(--bg-cream));
+      background: linear-gradient(135deg, #ffffff, var(--bg-mint));
       border: 1.5px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--choco-dark);
     }
@@ -348,7 +349,7 @@
     }
 
     .thanks-bubble {
-      background: linear-gradient(135deg, var(--bg-cream), var(--bg-pink));
+      background: linear-gradient(135deg, #ffffff, var(--bg-cream), var(--bg-pink));
       border: 1.5px solid var(--border-soft);
       border-radius: 20px;
       padding: 14px 16px;
@@ -417,7 +418,7 @@
       <div class="profile-wrap">
         <div class="profile-container">
           <div class="profile-circle">
-            <img id="mainProfile" src="https://files.catbox.moe/jwutr1.jpeg" alt="Profile" referrerpolicy="no-referrer">
+            <img id="mainProfile" src="https://files.catbox.moe/0r38hq.jpeg" alt="Profile" referrerpolicy="no-referrer">
           </div>
         </div>
       </div>
@@ -510,7 +511,8 @@
     const DB_CONFIG = "chubby_config";
     const DB_HL = "chubby_highlights";
     const DB_REVIEWS = "chubby_reviews";
-    const DEFAULT_IMG = "https://files.catbox.moe/jwutr1.jpeg";
+    const DEFAULT_BANNER = "https://files.catbox.moe/jwutr1.jpeg";
+    const DEFAULT_PROFILE = "https://files.catbox.moe/0r38hq.jpeg";
     const DEFAULT_MUSIC = "https://file.garden/asG8Gt-rqWIpi3II/%5BTHAISUB%5D%20Normal%20Girl%20-%20SZA%20(%E0%B9%81%E0%B8%9B%E0%B8%A5%E0%B9%84%E0%B8%97%E0%B8%A2).mp3";
 
     const firebaseConfig = {
@@ -611,7 +613,7 @@
         return;
       }
       hl.forEach((item, idx) => {
-        const cover = item.cover || (item.images && item.images[0]) || DEFAULT_IMG;
+        const cover = item.cover || (item.images && item.images[0]) || DEFAULT_PROFILE;
         const div = document.createElement("div");
         div.className = "hl-item";
         div.onclick = () => openStory(idx);
@@ -718,7 +720,7 @@
 
     // เกล็ดหิมะ SVG โทนขาว/ชมพูอ่อน/ครีม
     const snowLayer = document.getElementById("snowLayer");
-    const flakeColors = ["#ffffff", "#f3cbd8", "#fbf3c4"];
+    const flakeColors = ["#ffffff", "#f5cad9", "#f8ebb8"];
     for (let i = 0; i < 22; i++) {
       const flake = document.createElement("div");
       const size = 12 + Math.random() * 14;
