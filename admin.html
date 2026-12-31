@@ -13,14 +13,14 @@
 
   <style>
     :root {
-      --bg-mint: #d9ead3;
-      --bg-cream: #fbf3c4;
-      --bg-pink: #f3cbd8;
+      --bg-mint: #e6f4e6;
+      --bg-cream: #fdf7dc;
+      --bg-pink: #fae1ea;
       --choco-dark: #5c4333;
       --choco-muted: #8a6d5b;
-      --card-bg: rgba(255, 253, 249, 0.96);
-      --border-soft: #e6d8cf;
-      --shadow-soft: 0 10px 26px rgba(92, 67, 51, 0.08);
+      --card-bg: #ffffff;
+      --border-soft: #ece4e7;
+      --shadow-soft: 0 8px 22px rgba(92, 67, 51, 0.06);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Quicksand', 'Mitr', sans-serif; }
@@ -29,10 +29,10 @@
       min-height: 100vh;
       color: var(--choco-dark);
       background:
-        radial-gradient(circle at 14% 18%, var(--bg-mint) 0%, transparent 48%),
-        radial-gradient(circle at 56% 12%, var(--bg-cream) 0%, transparent 50%),
-        radial-gradient(circle at 88% 72%, var(--bg-pink) 0%, transparent 52%),
-        linear-gradient(160deg, #fcfaf5 0%, #f5efe6 100%);
+        radial-gradient(circle at 0% 18%, var(--bg-mint) 0%, transparent 42%),
+        radial-gradient(circle at 50% 0%, var(--bg-cream) 0%, transparent 45%),
+        radial-gradient(circle at 100% 72%, var(--bg-pink) 0%, transparent 44%),
+        linear-gradient(180deg, #ffffff 0%, #fcfafd 55%, #f9f6f8 100%);
       padding: 24px 16px 80px;
       display: flex;
       justify-content: center;
@@ -65,8 +65,8 @@
 
     .btn-choco {
       width: 100%;
-      background: var(--choco-dark);
-      color: #fffdf9;
+      background: linear-gradient(135deg, #6d5242, var(--choco-dark));
+      color: #ffffff;
       border: none;
       padding: 13px;
       border-radius: 20px;
@@ -171,7 +171,8 @@
     const DB_HL = "chubby_highlights";
     const DB_REVIEWS = "chubby_reviews";
 
-    const DEFAULT_IMG = "https://files.catbox.moe/jwutr1.jpeg";
+    const DEFAULT_BANNER = "https://files.catbox.moe/jwutr1.jpeg";
+    const DEFAULT_PROFILE = "https://files.catbox.moe/0r38hq.jpeg";
     const DEFAULT_MUSIC = "https://file.garden/asG8Gt-rqWIpi3II/%5BTHAISUB%5D%20Normal%20Girl%20-%20SZA%20(%E0%B9%81%E0%B8%9B%E0%B8%A5%E0%B9%84%E0%B8%97%E0%B8%A2).mp3";
 
     const firebaseConfig = {
@@ -189,8 +190,8 @@
     let siteConfig = {
       storeName: "chubby ♡ store",
       storeBio: "welcome to chubby ♡ store",
-      bannerImg: DEFAULT_IMG,
-      profileImg: DEFAULT_IMG,
+      bannerImg: DEFAULT_BANNER,
+      profileImg: DEFAULT_PROFILE,
       lineUrl: "https://lin.ee/obYAANv",
       discordUrl: "https://discord.gg/XGWbdA5vdC",
       musicUrl: DEFAULT_MUSIC,
@@ -284,7 +285,7 @@
     }
 
     function addNewHighlight() {
-      highlightsList.push({ title: `Highlight ${highlightsList.length + 1}`, cover: DEFAULT_IMG, images: [], order: highlightsList.length });
+      highlightsList.push({ title: `Highlight ${highlightsList.length + 1}`, cover: DEFAULT_PROFILE, images: [], order: highlightsList.length });
       renderHighlightsAdmin();
     }
 
@@ -353,7 +354,7 @@
           const hl = highlightsList[i];
           const hlData = {
             title: hl.title || `Highlight ${i + 1}`,
-            cover: hl.cover || (hl.images && hl.images[0]) || DEFAULT_IMG,
+            cover: hl.cover || (hl.images && hl.images[0]) || DEFAULT_PROFILE,
             images: hl.images || [],
             order: i
           };
@@ -389,7 +390,7 @@
               <div style="font-weight:700; font-size:13px;">${escAttr(d.name)} (${"★".repeat(Number(d.stars) || 5)})</div>
               <div style="font-size:12px; color:var(--choco-muted);">${escAttr(d.msg)}</div>
             </div>
-            <button type="button" onclick="deleteReview('${doc.id}')" style="background:#f5efe6; border:none; color:#b83b5e; padding:4px 8px; border-radius:8px; font-size:11px; cursor:pointer;">ลบ</button>
+            <button type="button" onclick="deleteReview('${doc.id}')" style="background:#f9f6f8; border:none; color:#b83b5e; padding:4px 8px; border-radius:8px; font-size:11px; cursor:pointer;">ลบ</button>
           `;
           box.appendChild(div);
         });
